@@ -1,0 +1,17 @@
+<template>
+    <lightning-modal-header label="Create New Case"></lightning-modal-header>
+    <lightning-modal-body>
+        <lightning-input label="Subject" value={subject} onchange={handleSubjectChange}></lightning-input>
+        <lightning-textarea label="Description" value={description} onchange={handleDescriptionChange}></lightning-textarea>
+        <lightning-combobox
+            label="Priority"
+            value={priority}
+            options={priorityOptions}
+            onchange={handlePriorityChange}>
+        </lightning-combobox>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+        <lightning-button label="Save" variant="brand" onclick={handleSave} class="slds-m-left_small"></lightning-button>
+    </lightning-modal-footer>
+</template>

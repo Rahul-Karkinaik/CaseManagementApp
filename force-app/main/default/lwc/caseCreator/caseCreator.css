@@ -1,0 +1,36 @@
+.center-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10vh; /* Much smaller height */
+    background-color: #f4f6f9;
+}
+
+.small-button {
+    font-size: 0.75rem;           /* Very small font */
+    padding: 0.3rem 0.8rem;       /* Tighter padding */
+    border-radius: 0.25rem;
+    background-color: #0176d3;
+    color: white;
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.small-button:hover {
+    background-color: #025ba3;
+    transform: scale(1.01);
+}
+
+.slds-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100vw;
+    height: 100vh;
+}
+
+.slds-backdrop {
+    z-index: 9998;
+}

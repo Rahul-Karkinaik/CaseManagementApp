@@ -1,0 +1,55 @@
+<template>
+    <template if:true={isLoggedIn}>
+        <lightning-card title="Case List" icon-name="standard:case">
+            <div class="slds-p-around_medium">
+
+                <!-- Filters: Left-aligned using lightning-layout -->
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="1"></lightning-layout-item>
+
+                    <lightning-layout-item size="5" class="slds-p-around_small">
+                        <lightning-combobox
+                            name="statusFilter"
+                            label="Filter by Status"
+                            value={statusFilter}
+                            placeholder="Select Status"
+                            options={statusOptions}
+                            onchange={handleStatusChange}>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="5" class="slds-p-around_small">
+                        <lightning-input
+                            type="text"
+                            label="Filter by Case Number"
+                            value={caseNumberFilter}
+                            placeholder="Enter Case Number"
+                            onchange={handleCaseNumberChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="1"></lightning-layout-item>
+                </lightning-layout>
+
+                <!-- Data Table -->
+                <template if:true={filteredCases}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredCases}
+                        columns={columns}
+                        onrowclick={handleRowClick}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+
+                <!-- Error Message -->
+                <template if:true={error}>
+                    <div class="slds-text-color_error slds-m-top_medium">
+                        Error loading cases: {error.message}
+                    </div>
+                </template>
+
+            </div>
+        </lightning-card>
+    </template>
+</template>
