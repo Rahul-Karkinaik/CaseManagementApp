@@ -13,7 +13,7 @@ export default class CaseCreator extends LightningElement {
         { label: 'Medium', value: 'Medium' },
         { label: 'Low', value: 'Low' }
     ];
-
+//This is comment
     openModal() {
         this.showModal = true;
     }
